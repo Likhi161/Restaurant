@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Menu - Restaurant Management System{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4">
+        <i class="fas fa-pizza-slice"></i> Our Menu
+        <span class="badge bg-info float-end">Cart: {{ cart_count }}</span>
+    </h1>
+
+    {% if menu_items %}
+        {% set current_category = '' %}
+        {% for item in menu_items %}
+            {% if item['category'] != current_category %}
+                {% if current_category != '' %}
+                    </div>
+                {% endif %}
+                <h2 class="mt-5 mb-3">{{ item['category'] }}</h2>
+                <div class="row">
+                {% set current_category = item['category'] %}
+            {% endif %}
+
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card menu-card h-100">
+                    {% if item['image'] %}
+                        <img src="{{ url_for('static', filename='uploads/' + item['image']) }}" 
+                             class="card-img-top" alt="{{ item['name'] }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-secondary" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-image text-white" style="font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ item['name'] }}</h5>
+                        <p class="card-text">{{ item['description'] or 'No description available' }}</p>
+                        <h4 class="text-primary mb-3">${{ "%.2f"|format(item['price']) }}</h4>
+
+                        <form method="POST" action="{{ url_for('user.add_to_cart', menu_id=item['id']) }}">
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">Qty</span>
+                                <input type="number" class="form-control" name="quantity" value="1" min="1" max="10" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info mt-4">
+            <i class="fas fa-info-circle"></i> No menu items available at the moment.
+        </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ url_for('user.view_cart') }}" class="btn btn-success btn-lg">
+            <i class="fas fa-shopping-cart"></i> View Cart
+        </a>
+        <a href="{{ url_for('user.dashboard') }}" class="btn btn-secondary btn-lg">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

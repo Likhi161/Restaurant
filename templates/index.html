@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Restaurant Management System{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container text-center py-5">
+        <h1 class="display-4 mb-4">Welcome to Our Restaurant</h1>
+        <p class="lead mb-4">Order delicious food with just a few clicks</p>
+        
+        {% if not user_logged_in and not admin_logged_in %}
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2">
+                <i class="fas fa-user-plus"></i> Register
+            </a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        {% elif user_logged_in %}
+            <a href="{{ url_for('user.menu') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-pizza-slice"></i> View Menu
+            </a>
+        {% elif admin_logged_in %}
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-chart-bar"></i> Dashboard
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-heart feature-icon"></i>
+                    <h5 class="card-title mt-3">Quality Food</h5>
+                    <p class="card-text">Fresh ingredients and authentic recipes</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-fast-shipping feature-icon"></i>
+                    <h5 class="card-title mt-3">Quick Delivery</h5>
+                    <p class="card-text">Fast and reliable delivery service</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-headset feature-icon"></i>
+                    <h5 class="card-title mt-3">24/7 Support</h5>
+                    <p class="card-text">Always here to help you</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Get Started Today</h2>
+        {% if not user_logged_in and not admin_logged_in %}
+            <p class="lead mb-4">Join thousands of satisfied customers</p>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+                Create an Account
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

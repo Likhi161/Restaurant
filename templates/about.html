@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Restaurant Management System{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">About Our Restaurant</h1>
+            
+            <p class="lead">
+                Welcome to our Restaurant Management System! We are committed to providing the best dining experience with quality food and exceptional service.
+            </p>
+
+            <h3 class="mt-5">Our Mission</h3>
+            <p>
+                Our mission is to serve delicious, freshly prepared food with the highest quality ingredients. We believe in combining traditional recipes with modern culinary techniques to create unforgettable dining experiences.
+            </p>
+
+            <h3 class="mt-5">Our Vision</h3>
+            <p>
+                We envision becoming the most trusted and beloved restaurant in the region, known for our exceptional food, warm hospitality, and innovative online ordering system.
+            </p>
+
+            <h3 class="mt-5">Why Choose Us?</h3>
+            <ul class="list-group mt-3">
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-success"></i> Fresh, High-Quality Ingredients
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-success"></i> Expert Chefs with Years of Experience
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-success"></i> Fast and Reliable Delivery
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-success"></i> Competitive Pricing
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-success"></i> Excellent Customer Service
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-success"></i> Easy Online Ordering
+                </li>
+            </ul>
+
+            <h3 class="mt-5">Contact Us</h3>
+            <p>
+                <strong>Phone:</strong> +1 (555) 123-4567<br>
+                <strong>Email:</strong> info@restaurant.com<br>
+                <strong>Address:</strong> 123 Main Street, Your City, ST 12345
+            </p>
+
+            <a href="{{ url_for('index') }}" class="btn btn-primary mt-4">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

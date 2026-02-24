@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Restaurant Management System{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">
+                <i class="fas fa-user-circle"></i> Welcome, {{ user_name }}!
+            </h1>
+
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Browse Menu</h5>
+                            <p class="card-text">Check out our delicious food items</p>
+                            <a href="{{ url_for('user.menu') }}" class="btn btn-primary">
+                                <i class="fas fa-pizza-slice"></i> View Menu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Your Orders</h5>
+                            <p class="card-text">Check your order history and status</p>
+                            <a href="{{ url_for('user.view_orders') }}" class="btn btn-primary">
+                                <i class="fas fa-history"></i> View Orders
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">How It Works</h5>
+                    <ol>
+                        <li>Browse our menu to see available items</li>
+                        <li>Add your favorite dishes to the cart</li>
+                        <li>Review your order and proceed to checkout</li>
+                        <li>Place your order and get delivery updates</li>
+                    </ol>
+                </div>
+            </div>
+
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-danger mt-4">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

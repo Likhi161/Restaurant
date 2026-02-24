@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}User Login - Restaurant Management System{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-6 mx-auto">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h2 class="card-title text-center mb-4">User Login</h2>
+
+                    <form method="POST" novalidate>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <p class="text-center">
+                        Don't have an account?
+                        <a href="{{ url_for('auth.register') }}">Register here</a>
+                    </p>
+
+                    <p class="text-center text-muted mt-3">
+                        <small>
+                            Are you an admin?
+                            <a href="{{ url_for('auth.admin_login') }}">Admin Login</a>
+                        </small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

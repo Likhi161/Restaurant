@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - Admin - Restaurant Management System{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4"><i class="fas fa-box"></i> Orders Management</h1>
+
+    <!-- Filter -->
+    <div class="mb-4">
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('admin.manage_orders') }}" class="btn btn-outline-primary {% if not status_filter %}active{% endif %}">
+                All Orders
+            </a>
+            <a href="{{ url_for('admin.manage_orders', status='Pending') }}" class="btn btn-outline-warning {% if status_filter == 'Pending' %}active{% endif %}">
+                Pending
+            </a>
+            <a href="{{ url_for('admin.manage_orders', status='Preparing') }}" class="btn btn-outline-info {% if status_filter == 'Preparing' %}active{% endif %}">
+                Preparing
+            </a>
+            <a href="{{ url_for('admin.manage_orders', status='Delivered') }}" class="btn btn-outline-success {% if status_filter == 'Delivered' %}active{% endif %}">
+                Delivered
+            </a>
+        </div>
+    </div>
+
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td><strong>#{{ order['id'] }}</strong></td>
+                            <td>{{ order['name'] }}</td>
+                            <td>{{ order['email'] }}</td>
+                            <td>{{ order['order_date'].strftime('%Y-%m-%d %H:%M') if order['order_date'] else 'N/A' }}</td>
+                            <td>${{ "%.2f"|format(order['total_amount']) }}</td>
+                            <td>
+                                {% if order['status'] == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">{{ order['status'] }}</span>
+                                {% elif order['status'] == 'Preparing' %}
+                                    <span class="badge bg-info">{{ order['status'] }}</span>
+                                {% elif order['status'] == 'Delivered' %}
+                                    <span class="badge bg-success">{{ order['status'] }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.view_order_detail', order_id=order['id']) }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-eye"></i> Details
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> No orders found.
+        </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
